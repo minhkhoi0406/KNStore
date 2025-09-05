@@ -1,0 +1,28 @@
+﻿
+@using WebApplication3.Models
+@{
+    ESHOP_DBEntities dBContext = new ESHOP_DBEntities();
+    List<Category> Listcategories = dBContext.Category.ToList();
+}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js%22%3E"></script>
+    <link rel="stylesheet" href="../css/laptop.css">
+    <title>Document</title>
+</head>
+
+<div class="rowtrang" style="font-family:Arial">
+    <h2>Danh Mục</h2>
+    <ul>
+        @foreach (var item in Listcategories)
+        {
+
+
+            <a>@Html.ActionLink(item.CatName, "Index", "Product", new { categoryId = item.Id }, null)</a>
+
+        }
+    </ul>
+</div>

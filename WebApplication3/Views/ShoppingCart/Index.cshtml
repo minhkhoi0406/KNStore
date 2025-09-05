@@ -1,0 +1,89 @@
+﻿@using WebApplication3.Models
+@{
+    ViewBag.Title = "ShoppingCart";
+    Layout = "~/Views/Shared/_Cartinfo.cshtml";
+}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js%22%3E"></script>
+    <link rel="stylesheet" href="../css/laptop.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/trangchu.css">
+    <title>Document</title>
+</head>
+<div class="card">
+    <h2>Giỏ hàng</h2>
+    @{
+        if (Session["Cart"] != null)
+        {
+            using (Html.BeginForm("UpdateCart", "ShoppingCart", FormMethod.Post))
+            {
+                <table class="table">
+                    <tr>
+                        <td>Tên sản phẩm</td>
+                        <td>Số lượng</td>
+                        <td>Giá</td>
+                        <td>Tổng</td>
+                        <td>Action</td>
+                    </tr>
+
+                    @foreach (var cart in (List<Cart>)Session["Cart"])
+                    {
+                        double p = Convert.ToDouble(cart.Product.ProPrice);
+                        int q = Convert.ToInt32(cart.Quantity);
+                        double subtotal = p * q;
+                        <tr>
+                            <td>@cart.Product.ProName</td>
+                            <td>
+                                <input type="text" name="quantity" class="quantity" value="@cart.Quantity" />
+                            </td>
+                            <td>@Html.FormatValue(cart.Product.ProPrice, "{0:C}")</td>
+                            <td>
+                                @Html.ActionLink("Delete", "RemoveItem", "ShoppingCart", new { Id = cart.Product.ProId }, new { onclick = cart.Product.ProId })
+
+                            </td>
+                        </tr>
+                    }
+                    <tr>
+                        @{
+                            List<Cart> temp = (List<Cart>)Session["Cart"];
+                            var total = temp.Sum(x => x.Quantity * x.Product.ProPrice);
+
+                        }
+
+                        <td colspan="2">
+                            &nbsp; @Html.ActionLink("Tiếp tục mua hàng", "Index", "Product")
+                            &nbsp;@Html.ActionLink("Xóa tất cả", "ClearCart", "Shoppingcart")
+                            &nbsp;@Html.ActionLink("Kiểm tra thanh toán", "Checkout", "Shoppingcart")
+                            &nbsp;<input type="submit" value="Update Cart" /><br />
+                            <span id="errmsg" style="color:red"></span>
+                        </td>
+
+                        <td align="right">Total:</td>
+                        <td colspan="2">
+                            @Html.FormatValue(total, "{0:C}")
+                        </td>
+                    </tr>
+                </table>
+
+            }
+        }
+        else
+        {
+            <h4>Không có sản phẩm trong giỏ hàng!</h4>
+        }
+    }
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".quantity").keypress(function (e) {
+                if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)){
+                $("#errmsg").html("Enter digits only!").show().fadeOut("slow");
+                return false;
+            }
+        });
+        });
+    </script>
+</div>

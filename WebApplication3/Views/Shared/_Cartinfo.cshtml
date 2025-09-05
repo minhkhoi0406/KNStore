@@ -1,0 +1,208 @@
+﻿@using WebApplication3.Models
+@{
+    ESHOP_DBEntities dBContext = new ESHOP_DBEntities();
+    List<Category> Listcategories = dBContext.Category.ToList();
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js%22%3E"></script>
+    <link rel="stylesheet" href="~/css/laptop.css">
+    <link rel="stylesheet" href="~/css/trangchu.css">
+    <link rel="stylesheet" href="~/css/footer.css">
+    <link rel="stylesheet" href="~/font-awesome/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="~/fonts/font-slider.css" type="text/css">
+
+    <!-- jQuery and Modernizr-->
+    <script src="~/js/bootstrap.min.js"></script>
+
+    <!-- Core JavaScript Files -->
+    <script src="~/js/jquery-2.1.1.js"></script>
+
+    <script src="~/js/photo-gallery.js"></script>
+    <title>Document</title>
+</head>
+<section class="sticky-navbar">
+    <div class="navbar">
+
+        <a1><image src="~/img/logo/logo1.png" width="100%" height="60px"></a1>
+
+        @Html.ActionLink("Trang Chủ", "Index", "Home")
+        @Html.ActionLink("Giới Thiệu", "gioithieu", "Home")
+
+        <div class="dropdown">
+            <button class="dropbtn">
+                Danh mục
+                <i class="fa fa-caret-down"></i>
+            </button>
+
+
+            <div class="dropdown-content">
+                @foreach (var item in Listcategories)
+                {
+
+
+                    <a>@Html.ActionLink(item.CatName, "Index", "Product", new { categoryId = item.Id }, null)</a>
+
+                }
+            </div>
+
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">
+                Hướng dẫn
+                <i class="fa fa-caret-down"></i>
+            </button>
+
+
+            <div class="dropdown-content">
+                <ul class="nav navbar-nav">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li>  @Html.ActionLink("Get Emloyee List", "Index", "Emloyees")</li>
+                        <li>@Html.ActionLink("Add Employee", "Create", "Employees")</li>
+                        <li><a>Hello - @User.Identity.Name</a></li>
+                        <li>@Html.ActionLink("Logout", "Logout", "Accounts")</li>
+                    }
+                    else
+                    {
+                    <li>@Html.ActionLink("Login", "Login", "Accounts")</li>
+                    }
+                </ul>
+                @Html.ActionLink("Hướng Dẫn Mua Thanh Toán", "huongdan", "Home")
+            </div>
+
+        </div>
+
+        @{
+            if (Session["Cart"] != null)
+            {
+                List<Cart> temp = (List<Cart>)Session["Cart"];
+                var count = temp.Sum(x => x.Quantity);
+
+                <a>@Html.ActionLink("Cart", "Checkout", "ShoppingCart")</a>
+                <a style="color:black; padding-top:15px; display:block">@count</a>
+
+                <span></span>
+
+            }
+            else
+            {
+
+                <a>@Html.ActionLink("Cart", "CheckOut", "ShoppingCart") </a>
+                <a style="color:black; padding-top:15px; display:block">0</a>
+
+
+            }
+        }
+        <a2 class="d-flex">
+            <input class="form-control me-2" type="search" placeholder="Tìm kiếm">
+            <button class="btn btn-primary" type="button">Tìm</button>
+
+            <image src="~/img/logo/logoheader.jpg" width="90%" height="50px">
+        </a2>
+
+
+
+    </div>
+</section>
+<br>
+
+@RenderBody()
+<footer>
+    <section class="end-footer-top">
+        <div class="container">
+            <ul class="list-widget-cnt">
+                <li class="widget-00 widget-01">
+                    <h3><strong>TRUNG T&Acirc;M BẢO H&Agrave;NH</strong></h3>
+                    <ul>
+                        <li>Webiste:&nbsp;<a title="vitinhthienan" href="trangchu.html">http://knstore.vn</a></li>
+                        <li>Hotline: <strong><a style="color: #ff0000;">0767919704</a></strong></li>
+                        <li>Email: khoinguyen9870@gmail.com</li>
+                    </ul>
+                    <p>&nbsp;</p>
+                    <div id="eJOY__extension_root" style="all: unset;">&nbsp;</div>
+                </li>
+                <li class="widget-00 widget-02">
+                    <h3><strong>Th&ocirc;ng Tin V&agrave; Hỗ Trợ</strong></h3>
+                    <ul>
+                        <li><span style="color: #ff0000; font-size: 16px;"><strong>Hotline đặt h&agrave;ng:</strong></span> <strong><a>0767919704</a>&nbsp;</strong><br /><span style="font-size: 16px;"><span style="font-size: 14px;">&nbsp;(8-21h kể cả T7, CN)</span></span></li>
+                        <li><span style="font-size: 16px;"><span style="font-size: 14px;">Chăm s&oacute;c kh&aacute;ch h&agrave;ng: 0767919704</span></span></li>
+                        <li><span style="font-size: 16px;"><span style="font-size: 14px;"><a href="../lien-he.html">Li&ecirc;n Hệ Mua H&agrave;ng&nbsp;</a></span></span></li>
+                        <li><span style="font-size: 16px;"><span style="font-size: 14px;"><a title="H&igrave;nh Thức Thanh To&aacute;n" href="huongdan.html">H&igrave;nh Thức Thanh To&aacute;n</a></span></span></li>
+                        <li><a title="Giới Thiệu Về C&ocirc;ng Ty" href="gioithieu.html">Giới Thiệu Về C&ocirc;ng Ty</a></li>
+                    </ul>
+                    <div id="eJOY__extension_root" style="all: unset;">&nbsp;</div>
+                </li>
+                <li class="widget-00 widget-03">
+                    <h3><strong>Ch&iacute;nh S&aacute;ch</strong></h3>
+                    <ul>
+                        <li><a title="Ch&iacute;nh&nbsp;S&aacute;ch Đổi Trả Sản Phẩm" href="">Ch&iacute;nh&nbsp;S&aacute;ch Đổi Trả Sản Phẩm</a></li>
+                        <li><a title="Ch&iacute;nh S&aacute;ch Bảo H&agrave;nh" href="">Ch&iacute;nh S&aacute;ch Bảo H&agrave;nh</a></li>
+                        <li><a title="Ch&iacute;nh S&aacute;ch Bảo Mật" href="">Ch&iacute;nh S&aacute;ch Bảo Mật Th&ocirc;ng Tin</a></li>
+                        <li><a title="Ch&iacute;nh S&aacute;ch Ho&agrave;n Tiền" href="">Ch&iacute;nh S&aacute;ch Ho&agrave;n Tiền</a></li>
+                    </ul>
+                    <div id="eJOY__extension_root" style="all: unset;">&nbsp;</div>
+                </li>
+                <li class="widget-00 widget-01">
+                    <h3>Kết nối với chúng tôi</h3>
+                    <ul class="footer-social">
+                        <li>
+                            <a target="_blank" href="">
+                                <i class="fa fa-facebook-square" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="">
+                                <i class="fa fa-google-plus-square" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="">
+                                <i class="fa fa-youtube-square" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="">
+                                <img style="width: 30px;display: inline-block;vertical-align: bottom;margin-top: 0;" src="data:image/svg+xml;utf8;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iaXNvLTg4NTktMSI/Pgo8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMTkuMC4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogNi4wMCBCdWlsZCAwKSAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0iQ2FwYV8xIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDUxMi4wMDcgNTEyLjAwNyIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTEyLjAwNyA1MTIuMDA3OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgd2lkdGg9IjUxMnB4IiBoZWlnaHQ9IjUxMnB4Ij4KPGNpcmNsZSBzdHlsZT0iZmlsbDojRTZFRkY0OyIgY3g9IjI1Ni4wMDMiIGN5PSIyNTYuMDAzIiByPSIyNTYuMDAzIi8+CjxwYXRoIHN0eWxlPSJmaWxsOiNCNkQxREQ7IiBkPSJNMzg1LjU4MSwxMDcuMjU2TDM4NS41ODEsMTA3LjI1NmMtNS4xMDEtNS4xMDItMTIuMTQ4LTguMjU4LTE5LjkzMi04LjI1OEgxNDYuMzU0ICBjLTE1LjU2NywwLTI4LjE4NywxMi42MTktMjguMTg3LDI4LjE4N3YyMTkuMjk1YzAsNy43ODUsMy4xNTYsMTQuODMyLDguMjU4LDE5LjkzM2wwLDBsMTQ1LjEwNSwxNDUuMTA1ICBDNDA1LjY4Miw1MDMuNDg5LDUxMi4wMDEsMzkyLjE2OSw1MTIuMDAxLDI1NmMwLTguMDg2LTAuMzkzLTE2LjA4MS0xLjEyNi0yMy45NzZMMzg1LjU4MSwxMDcuMjU2eiIvPgo8cGF0aCBzdHlsZT0iZmlsbDojNDFBMEQ3OyIgZD0iTTM2NS42NDcsOTguOTk5SDE0Ni4zNTNjLTE1LjU2NywwLTI4LjE4NywxMi42MTktMjguMTg3LDI4LjE4N3YyMTkuMjk0ICBjMCwxNS41NjcsMTIuNjE5LDI4LjE4NywyOC4xODcsMjguMTg3aDQzLjk3MXYzOC4zMzRsNTMuMzc3LTM4LjMzNGgxMjEuOTQ2YzE1LjU2NywwLDI4LjE4Ny0xMi42MTksMjguMTg3LTI4LjE4N1YxMjcuMTg1ICBDMzkzLjgzNCwxMTEuNjE4LDM4MS4yMTUsOTguOTk5LDM2NS42NDcsOTguOTk5eiIvPgo8cGF0aCBzdHlsZT0iZmlsbDojRkZGRkZGOyIgZD0iTTM5My44MzQsMzQwLjk0MnYtNDQuMTdjLTUuNzMtNS44NS0xMy43MTQtOS40ODQtMjIuNTUtOS40ODRoLTY0LjE4OGw4Ni43MzgtMTE4LjE3NVYxMzEuMjQgIGMtNC40NjYtMy45ODgtMTAuMzA0LTYuMzEtMTYuNS02LjMxaC0xMzEuMmMtMTcuNDM1LDAtMzEuNTcsMTQuMTM1LTMxLjU3LDMxLjU3czE0LjEzNSwzMS41NywzMS41NywzMS41N2g1NS4xNjhMMjEyLDMxMS4wODkgIGMtNS40NzQsNy41MzktNi4yNTUsMTcuNTEyLTIuMDI0LDI1LjgxMmM0LjIzMSw4LjMsMTIuNzYsMTMuNTI2LDIyLjA3NywxMy41MjZoMTM5LjIzMiAgQzM4MC4xMjEsMzUwLjQyNiwzODguMTA0LDM0Ni43OTIsMzkzLjgzNCwzNDAuOTQyeiIvPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8L3N2Zz4K" />
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <div class="clearfix"></div>
+            </ul>
+            <div class="clearfix"></div>
+        </div>
+    </section>
+    <section class="end-footer-background">
+        <div class="container end-footer">
+            <div class="col-md-3">
+                <a href="trangchu.html">
+                    <img src="~/img/logo/logoheader.jpg" style="max-height: 150px;width: auto;">
+                </a>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Hộ kinh doanh vi tính KNStore</strong></p>
+                <p>MST: 2501040604-001</p>
+                <p><span style="color: #333333;">Email: khoinguyen9870@gmail.com</span></p>
+
+                <p><span style="color: #333333;">Website: &nbsp;<a style="color: #333333;" href="trangchu.html">https://knstore.vn</a></span></p>
+                <p><span style="color: #333333;">Website tham khảo:&nbsp;&nbsp;<a style="color: #333333;" title="gearvn" href="https://gearvn.com/">gearvn.com</a></span></p>
+                <div id="eJOY__extension_root" style="all: unset;">&nbsp;</div>
+                <p><a href="http://online.gov.vn/Home/WebDetails/63857"><img title="" src="../upload/source/logoSaleNoti.png?1586186784319" alt="" width="120" /></a></p>
+            </div>
+            <div class="col-md-3">
+                <ul class="list-ship-cod">
+                    <p>Chấp nhận thanh toán: </p>
+                    <li><img src="~/img/thanhtoan/thanhtoan.jpg" alt=""></li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+</footer>
+}
